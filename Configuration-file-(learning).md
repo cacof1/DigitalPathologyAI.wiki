@@ -58,7 +58,8 @@ that use the parameter.
 
 | AUGMENTATION parameters      | Description | Options/restrictions     |     Valid         |
 | :---                         |    :---:    |          ---:            |      ---:         |
-| Rand_Operations              |    Integer setting the number of operations used in `transforms.RandAugment`.   |           | |
+| Rand_Magnitude              |    Integer setting `magnitude` in `transforms.RandAugment`.   |           | |
+| Rand_Operations              |    Integer setting `num_ops` in `transforms.RandAugment`.   |           | |
 
 ## CHECKPOINT parameters
 
