@@ -87,8 +87,12 @@ For details on how the CRITERIA parameters work, see `Dataloader.Dataloader.WSIQ
 | Dim        |    Dimension of image patches (H, W).   |     Must be a list of one or more dimensions, *e.g.* [[256, 256]]      | |
 | MasterSheet        |    Path of the .csv sheet used to select WSI based on CRITERIA parameters. See `Dataloader.Dataloader.WSIQuery`.   |           | |
 | N_Classes        |    Number of classes in the classification head.    |           | |
-| N_Per_Sample        |    Number of tiles used per sample (WSI). If the total number of tiles per WSI is smaller than N_Per_Sample, all tiles of the WSI are used.    |           | |
+| N_Per_Sample        |    Number of tiles to use per WSI for data sampling. See the Sampling_Scheme option to know how N_Per_Sample is used.   |           | |
 | Patches_Folder        |    Path of the folder for .csv files including all tiles location and classification, for each WSI. See `TileDataset.sh` to generate such files. |           | |
+
+| Sampling_Level        |    Method for distributing tiles in training/validation/test sets.     |           | |
+| Sampling_Scheme        |    Sampling scheme used to gather patches in each WSI.   |           | |
+
 | Sub_Patch_Size        |    Dimension of sub-tiles for the transformer. Each tile is divided into sub-tiles of size Sub_Patch_Size for the attention mechanism.   |           | <mark style="background: #96D7FF!important">ViT</mark> |
 | SVS_Folder        |    Path of the folder containing all original WSI (.svs files)   |           | |
 | Target        |    Name of the column inside the .csv files in Patches_Folder that is used as a label for training.    | <li> "sarcoma_label" </li> for sarcoma classification.           | |
