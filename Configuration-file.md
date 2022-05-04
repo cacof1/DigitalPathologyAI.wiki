@@ -145,8 +145,6 @@ Macenko normalization is achieved with the use of the `ColourNorm` class in `QA/
 
 ## OMERO parameters
 
-Will only be used if the `Type` parameter of `CONTOURS` is set to `omero`. Otherwise, leave all fields empty or `false`.
-
 | Parameter      | Description | Options/restrictions     | Example |
 | :---        |    :----:   |          ---: | ---:|
 | Host        |  Address of the server.      | string  | `'128.0.0.0'` |
