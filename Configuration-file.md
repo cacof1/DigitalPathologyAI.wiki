@@ -150,7 +150,6 @@ Macenko normalization is achieved with the use of the `ColourNorm` class in `QA/
 | Host        |  Address of the server.      | string  | `'128.0.0.0'` |
 | User        |  Username to log into the server.      | string  | `'user'` |
 | Pw        |  Password of the above user.      | string  | `'password'` |
-| Target_Member        |  Name of the member owning the OMERO group from which you will download contours.      | string  | `'user'` |
 | Target_Group        |  Name of the OMERO group from which you will download contours.      | string  | `'sarcoma study'` |
 
 
