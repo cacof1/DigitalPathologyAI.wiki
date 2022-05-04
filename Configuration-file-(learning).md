@@ -18,7 +18,7 @@ listed below, with a general description.
 | CRITERIA | WSI selection criteria (see `Dataloader.Dataloader.WSIQuery`)  |
 | DATA | Paths to access data, relative and absolute size of datasets |
 | OPTIMIZER | Selection of optimizer and relevant parameters |
-| NORMALIZATION | Include a Macenko normalisation file |
+| NORMALIZATION | Perform Macenko colour normalisation |
 | REGULARIZATION | Includes various regularization strategies |
 | SCHEDULER | Selection of learning rate scheduler and adjustable parameters |
 | VERBOSE | Printed details in the Python console (see `utils.GetInfo`) |
