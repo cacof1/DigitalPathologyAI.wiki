@@ -18,6 +18,7 @@ listed below, with a general description.
 | CRITERIA | WSI selection criteria (see `Dataloader.Dataloader.WSIQuery`)  |
 | DATA | Paths to access data, relative and absolute size of datasets |
 | OPTIMIZER | Selection of optimizer and relevant parameters |
+| NORMALIZATION | Include a Macenko normalisation file |
 | REGULARIZATION | Includes various regularization strategies |
 | SCHEDULER | Selection of learning rate scheduler and adjustable parameters |
 | VERBOSE | Printed details in the Python console (see `utils.GetInfo`) |
@@ -105,6 +106,16 @@ For details on how the CRITERIA parameters work, see `Dataloader.Dataloader.WSIQ
 | Algorithm        |    Optimization algorithm.   |      Restricted to options in `torch.optim`.     | |
 | eps        |    Optimisation parameter in `Adam` and `AdamW`.   |           | |
 | lr        |    Learning rate.   |           | |
+
+## NORMALIZATION parameters
+
+To perform colour normalisation as part of the initial image transforms before learning, it is recommended to fit a normalizer using `QA/Normalization/train_Macenko.py`. This will export a `.pt` file, whose path can be used as the `Colour_Norm_File` parameter defined below.
+
+| NORMALIZATION parameters      | Description | Options/restrictions     |     Valid     |
+| :---        |    :----:   |          ---: | ---: |
+| Colour_Norm_File        |    Path pointing to a `.pt` file containing calibration parameters for a Macenko normalizer. Remove the field to use no normalization. | string          | |
+
+Macenko normalization is achieved with the use of the `ColourNorm` class in `QA/Normalization/ColourNorm.py`. 
 
 ## REGULARIZATION parameters
 
