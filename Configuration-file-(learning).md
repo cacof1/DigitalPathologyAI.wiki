@@ -7,7 +7,7 @@ The file is required to test the various classes, including <mark style="backgro
 <mark style="background: #96FF9C!important">ConvNet</mark>,
 <mark style="background: #FF9696!important">ConvNeXt</mark>.
 
-The configuration file contains 9 subsections, which are
+The configuration file contains 12 subsections, which are
 listed below, with a general description.
 
 | Subsection | Description |
@@ -22,6 +22,9 @@ listed below, with a general description.
 | REGULARIZATION | Includes various regularization strategies |
 | SCHEDULER | Selection of learning rate scheduler and adjustable parameters |
 | VERBOSE | Printed details in the Python console (see `utils.GetInfo`) |
+| OMERO | server credentials if accessing contour from OMERO |
+| CONTOURS | OPTIONAL: Contour-specific parameters to generate patches |
+
 
 # Detailed parameters
 
@@ -139,3 +142,44 @@ Macenko normalization is achieved with the use of the `ColourNorm` class in `QA/
 | VERBOSE parameters      | Description | Options/restrictions     |     Valid     |
 | :---        |    :----:   |          ---: | ---: |
 | Data_Info        |    Boolean to provide additional information on the dataset after data splitting. See `utils.GetInfo`.   |           | |
+
+## OMERO parameters
+
+Will only be used if the `Type` parameter of `CONTOURS` is set to `omero`. Otherwise, leave all fields empty or `false`.
+
+| Parameter      | Description | Options/restrictions     | Example |
+| :---        |    :----:   |          ---: | ---:|
+| Host        |  Address of the server.      | string  | `'128.0.0.0'` |
+| User        |  Username to log into the server.      | string  | `'user'` |
+| Pw        |  Password of the above user.      | string  | `'password'` |
+| Target_Member        |  Name of the member owning the OMERO group from which you will download contours.      | string  | `'user'` |
+| Target_Group        |  Name of the OMERO group from which you will download contours.      | string  | `'sarcoma study'` |
+
+
+## CONTOURS parameters
+
+| Parameter      | Description | Options/restrictions     | Example |
+| :---        |    :----:   |          ---: | ---:|
+| Type        |  String defining the type of contour to be used.      | `'local'` for a local contours, `'omero'` to download contours on an OMERO server. If not using contours, leave empty `''` or `false`.          | `'local'`|
+| Specific_Contours        |   A list of strings providing contours that should be processed; unspecified contours will not be processed.    |  list of contours, or `false` to process all available contours.  | `['Tumour', 'Fat']` |
+| Remove_BG        | Float used to remove background voxels using a hard thresholding method. For each tile that belongs to a contour listed in `Remove_BG_Contours`, the tile is first colour-normalised using Macenko's approach, and the number of pixels whose gray-scale colour is > `Remove_BG` * 255 is calculated. If more than 50% of pixels in the tile meet the condition, the tile is recognised as background and is not processed.  | `float` between 0 and 1 to use, or set to `false`.           | `0` |
+| Remove_BG_Contours        |   A list of strings specifying the contours on which the above procedure (`Remove_BG`) is applied.     | list of contours, or `false` to process all available contours. The contour names should be the original ones from Omero, not the proposed contours in `Contour_Mapping` below. | `['Tumour']` |
+| Contour_Mapping        |   A list of strings to specify how to map each existing contour to a new name.    | list of mappings (see below), or `false` to keep the contours as they are.  | see below. |
+
+For the `Contour_Mapping` parameter, we use the following nomenclature:
+
+`['key1:value1', 'key2:value2', 'key3:value3']`
+
+The `keys` should be contour names that are found in the local contour files, or OMERO contours. The corresponding `value` should be the name of the label that you want to assign to this specific contour. **By convention**, use the `remaining` key to assign remaining contours to a specific value, if you do not want to create a mapping for each possible label. **By default**, all `values` will be transformed to lower case and spaces will be removed.
+
+For instance, consider the case where you have contours named "Tumour", "Tumor" and about 20 other contours, and you want to train an algorithm to differentiate tumours from all remaining datasets. The `Contour_Mapping` parameter would then be defined as:
+
+`['Tumour:tumour', 'Tumor:tumour', 'remaining:not_tumour']`
+
+Also, re-consider the above case, where you also want to differentiate fat tissue, and the annotator has created labels 'Fat [in]', 'Fat [out]'. You could write the `Contour_Mapping` parameter as:
+
+`['Tumour:tumour', 'Tumor:tumour', 'Fat [in]:fat', 'Fat [out]:fat', 'remaining:not_tumour']`
+
+Note that you could also write the above using the `Fat*` key, which would assign all contours begining with 'Fat' to the key 'fat':
+
+`['Tumour:tumour', 'Tumor:tumour', 'Fat*:fat', 'remaining:not_tumour']`
