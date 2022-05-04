@@ -156,7 +156,7 @@ Will only be used if the `Type` parameter of `CONTOURS` is set to `omero`. Other
 | Target_Group        |  Name of the OMERO group from which you will download contours.      | string  | `'sarcoma study'` |
 
 
-## CONTOURS parameters
+## CONTOURS parameters (optional)
 
 | Parameter      | Description | Options/restrictions     | Example |
 | :---        |    :----:   |          ---: | ---:|
