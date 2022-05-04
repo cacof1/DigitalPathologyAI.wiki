@@ -40,9 +40,9 @@ that use the parameter.
 | Backbone   | Basic architecture for the <mark style="background: #96FF9C!important">ConvNet</mark> class.      | Restricted to options in `torchvision.models`.      | <mark style="background: #96FF9C!important">ConvNet</mark> |
 | Base_Model      | Class to use for training/inference. Will automatically set to lower case.        | <li><mark style="background: #FFA533!important">autoencoder</mark> </li><li> <mark style="background: #96D7FF!important">ViT</mark> </li><li> <mark style="background: #96FF9C!important">ConvNet</mark> </li><li> <mark style="background: #FF9696!important">ConvNeXt</mark>  | |
 | Batch_Size   | Batch size for training and inference.        |       | |
-| Depth   | Depth of the network (number of recursive blocks).        |       | <mark style="background: #FFA533!important">autoencoder</mark>, <mark style="background: #96D7FF!important">ViT</mark> |
+| Depth_ViT   | Depth of the network (number of recursive blocks).        |       | <mark style="background: #FFA533!important">autoencoder</mark>, <mark style="background: #96D7FF!important">ViT</mark> |
 | Drop_Rate   | Probability of **all** Dropout layers in architecture.  |  If 0, no Dropout layers are used.  | |
-| Emb_size   | Size of the transformer patch embeddings.        | Suggested to match Sub_Patch_Size<sup>2</sup>×n_channels.     | <mark style="background: #96D7FF!important">ViT</mark> |
+| Emb_size   | Size of the transformer patch embeddings.        | Suggested to match Sub_Patch_Size_ViT<sup>2</sup>×n_channels.     | <mark style="background: #96D7FF!important">ViT</mark> |
 | Inference   | Boolean for training or inference mode.        | <li>"true" for inference mode;</li> <li> "false" for training mode. </li>      | |
 | Layer_Scale   | LayerScale initial value, as implemented in [[1]](https://openaccess.thecvf.com/content/ICCV2021/html/Touvron_Going_Deeper_With_Image_Transformers_ICCV_2021_paper.html)        |       | <mark style="background: #FF9696!important">ConvNeXt</mark> |
 | Loss_Function   | Model loss function.        | Restricted to options in `torch.nn`.      | |
@@ -90,9 +90,9 @@ For details on how the CRITERIA parameters work, see `Dataloader.Dataloader.WSIQ
 | N_Per_Sample        |    Number of tiles to use per WSI for data sampling. See the Sampling_Scheme option to know how N_Per_Sample is used.   |           | |
 | Patches_Folder        |    Path of the folder for .csv files including all tiles location and classification, for each WSI. See `TileDataset.sh` to generate such files. |           | |
 | Sampling_Scheme        |    Sampling scheme used to gather patches in each WSI. See `Dataloader.py` and `utils/sampling_schemes.py` for details on the implemented methods. |  Current options: `wsi`, `patch` or a custom string that points to a custom function defined in the `utils.sampling_scheme` module. The first two options will sample `N_Per_Sample` patches per WSI. Data is then assigned to training/validation/test sets by splitting over WSIs or or patches, respectively. The latter can result in patches of the same WSI being used in training and validation sets.  | |
-| Sub_Patch_Size        |    Dimension of sub-tiles for the transformer. Each tile is divided into sub-tiles of size Sub_Patch_Size for the attention mechanism.   |           | <mark style="background: #96D7FF!important">ViT</mark> |
+| Sub_Patch_Size_ViT        |    Dimension of sub-tiles for the transformer. Each tile is divided into sub-tiles of size Sub_Patch_Size_ViT for the attention mechanism.   |           | <mark style="background: #96D7FF!important">ViT</mark> |
 | SVS_Folder        |    Path of the folder containing all original WSI (.svs files)   |           | |
-| Target        |    Name of the column inside the .csv files in Patches_Folder that is used as a label for training.    | <li> "sarcoma_label" </li> for sarcoma classification.           | |
+| Label_Name        |    Name of the column inside the .csv files in Patches_Folder that is used as a label for training.    | <li> "sarcoma_label" </li> for sarcoma classification.           | |
 | Train_Size        |    Fraction of dataset to be used for training. Splitting is done over WSIs, not individual tiles.  |           | |
 | Val_Size        |    Fraction of dataset to be used for validation. Splitting is done over WSIs, not individual tiles. Fraction of test dataset is 1 - Train_Size - Val_Size.   |           | |
 | Vis        |    Visibility level used. Can be a list of multiple visibility levels.   | Must be a list of one or more scalars, *e.g.* [0].          | |
@@ -121,7 +121,7 @@ For details on how the CRITERIA parameters work, see `Dataloader.Dataloader.WSIQ
 | Lin_Gamma        |    Input of `torch.optim.lr_scheduler.stepLR`   |           | If Type=='stepLR' |
 | Lin_Step_Size        |    Input of `torch.optim.lr_scheduler.stepLR`   |           | If Type=='stepLR' |
 | Type        |    Type of scheduler.   |  <li>'stepLR'</li> <li>'cosine_warmup'</li>         | |
-| Warmup_Epochs        |    Number of warmup epochs for cosine scheduler (`transformers.optimization.get_cosine_schedule_with_warmup`)   |           | If Type=='cosine_warmup' |
+| Cos_Warmup_Epochs        |    Number of warmup epochs for cosine scheduler (`transformers.optimization.get_cosine_schedule_with_warmup`)   |           | If Type=='cosine_warmup' |
 
 ## VERBOSE parameters
 
