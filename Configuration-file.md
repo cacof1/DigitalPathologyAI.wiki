@@ -160,7 +160,7 @@ Will only be used if the `Type` parameter of `CONTOURS` is set to `omero`. Other
 
 | Parameter      | Description | Options/restrictions     | Example |
 | :---        |    :----:   |          ---: | ---:|
-| Type        |  String defining the type of contour to be used.      | `'local'` for a local contours, `'omero'` to download contours on an OMERO server. If not using contours, leave empty `''` or `false`.          | `'local'`|
+| Contour_Folder        |  String providing the path of the folder where contours will be downloaded and stored.  |        | |
 | Specific_Contours        |   A list of strings providing contours that should be processed; unspecified contours will not be processed.    |  list of contours, or `false` to process all available contours.  | `['Tumour', 'Fat']` |
 | Remove_BG        | Float used to remove background voxels using a hard thresholding method. For each tile that belongs to a contour listed in `Remove_BG_Contours`, the tile is first colour-normalised using Macenko's approach, and the number of pixels whose gray-scale colour is > `Remove_BG` * 255 is calculated. If more than 50% of pixels in the tile meet the condition, the tile is recognised as background and is not processed.  | `float` between 0 and 1 to use, or set to `false`.           | `0` |
 | Remove_BG_Contours        |   A list of strings specifying the contours on which the above procedure (`Remove_BG`) is applied.     | list of contours, or `false` to process all available contours. The contour names should be the original ones from Omero, not the proposed contours in `Contour_Mapping` below. | `['Tumour']` |
